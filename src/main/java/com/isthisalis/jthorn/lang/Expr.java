@@ -24,6 +24,11 @@ public abstract class Expr {
       super(line, column);
       this.val = val;
     }
+
+    @Override 
+    public String toString() {
+      return new String("Expr[Type = Num line = " + line + " column = " + column + " val = " + val + " ]");
+    }
   }
 
 
@@ -34,6 +39,11 @@ public abstract class Expr {
     public Str(String val, int line, int column) {
       super(line, column);
       this.val = val;
+    }
+
+    @Override 
+    public String toString() {
+      return new String("Expr[Type = Str line = " + line + " column = " + column + " val = " + val + " ]");
     }
   }
 
@@ -46,6 +56,11 @@ public abstract class Expr {
       super(line, column);
       this.name = name;
     }
+
+    @Override 
+    public String toString() {
+      return new String("Expr[Type = Id line = " + line + " column = " + column + " name = " + name + " ]");
+    }
   }
 
 
@@ -56,6 +71,11 @@ public abstract class Expr {
     public Bool(boolean val, int line, int column) {
       super(line, column);
       this.val = val;
+    }
+
+    @Override 
+    public String toString() {
+      return new String("Expr[Type = Bool line = " + line + " column = " + column + " val = " + val + " ]");
     }
   }
 
@@ -69,6 +89,11 @@ public abstract class Expr {
       super(line, column);
       this.op = op;
       this.right = right;
+    }
+
+    @Override 
+    public String toString() {
+      return new String("Expr[Type = Unary line = " + line + " column = " + column + " op = " + op.toString() + " right = " + right.toString() + " ]");
     }
   }
 
@@ -85,6 +110,12 @@ public abstract class Expr {
       this.right = right;
       this.left = left;
     }
+
+    @Override 
+    public String toString() {
+      return new String("Expr[Type = Binary line = " + line + " column = " + column + " op = " + op.toString()
+         + " right" + right.toString() + " left = " + left.toString() + " ]");
+    }
   }
 
   public static class Call extends Expr {
@@ -97,6 +128,15 @@ public abstract class Expr {
       super(line, column);
       this.callee = callee;
       this.args = args;
+    }
+
+    @Override 
+    public String toString() {
+      StringBuilder sb = new StringBuilder();
+      for (Expr e : args) {
+        sb.append(e.toString());
+      }
+      return new String("Expr[Type = Call line = " + line + "column = " + column + " callee = " + callee.toString() + " args = " + sb.toString() + " ]");
     }
   }
 
@@ -111,5 +151,15 @@ public abstract class Expr {
       this.name = name;
       this.value = value;
     }
+
+    @Override 
+    public String toString() {
+      return new String("Expr[Type = Assign line = " + line + "column = " + column + " name = " + name + " value = " + value.toString() + " ]");
+    }
+  }
+
+  @Override 
+  public String toString() {
+    return new String("Expr[Line = " + line + " column = " + column + " ]");
   }
 }
