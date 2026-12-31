@@ -79,6 +79,9 @@ public class Parser {
             if (prev().type == TokenType.If) return ifStmt();
             if (prev().type == TokenType.LBrace) return block();
         }
+        if (match(TokenType.Return)) {
+            return returnStatement();
+        }
 
         return exprStatement();
     }
@@ -184,5 +187,9 @@ public class Parser {
 
         
         return expr;
+    }
+
+    private Stmt returnStatement() {
+        return new Stmt.Return(new Expr.Num(1.0, pos, pos));
     }
 }
